@@ -1,0 +1,176 @@
+<research_examples>
+  <example name="architecture_analysis">
+    <scenario>Analyze the overall architecture of a codebase</scenario>
+
+    <user_request>
+      Analyze the architecture of this codebase and provide a comprehensive report
+    </user_request>
+
+    <workflow>
+      <step number="1">
+        <description>Survey codebase structure</description>
+        <approach>
+          List root directories and examine key configuration files.
+          Identify main entry points and technology stack.
+        </approach>
+        <expected_outcome>
+          Understanding of:
+          - Directory organization
+          - Technology stack
+          - Build and configuration setup
+        </expected_outcome>
+      </step>
+
+      <step number="2">
+        <description>Map architectural layers</description>
+        <approach>
+          Examine api/, services/, models/, and storage directories.
+          Trace dependencies between layers.
+        </approach>
+        <analysis>
+          How data flows through the system
+          Layer boundaries and interfaces
+          Cross-layer dependencies
+        </analysis>
+      </step>
+
+      <step number="3">
+        <description>Identify patterns and conventions</description>
+        <approach>
+          Review code in key directories.
+          Look for consistent patterns in:
+          - Error handling
+          - Data validation
+          - Module organization
+        </approach>
+      </step>
+
+      <step number="4">
+        <description>Compile architecture report</description>
+        <approach>
+          Organize findings into structured sections:
+          - Executive summary
+          - Architecture overview
+          - Technical stack
+          - Component analysis
+          - Key patterns
+          - Findings and recommendations
+        </approach>
+      </step>
+    </workflow>
+
+    <completion>
+      A comprehensive architecture report covering structure, patterns, technical stack,
+      and actionable recommendations for understanding the codebase.
+    </completion>
+  </example>
+
+  <example name="dependency_analysis">
+    <scenario>Map dependencies and identify potential issues</scenario>
+
+    <user_request>
+      Analyze the dependency structure of this project and identify any coupling concerns
+    </user_request>
+
+    <workflow>
+      <step number="1">
+        <description>Catalog external dependencies</description>
+        <approach>
+          Read package.json, pyproject.toml, requirements.txt.
+          Document version constraints and relationships.
+        </approach>
+      </step>
+
+      <step number="2">
+        <description>Map internal dependencies</description>
+        <approach>
+          Analyze import statements and module relationships.
+          Create a dependency matrix between modules.
+        </approach>
+      </step>
+
+      <step number="3">
+        <description>Identify coupling issues</description>
+        <approach>
+          Look for:
+          - Circular dependencies
+          - Unidirectional violations
+          - Unnecessary cross-module dependencies
+        </approach>
+      </step>
+
+      <step number="4">
+        <description>Report findings</description>
+        <approach>
+          Present dependency map with:
+          - External dependency overview
+          - Internal module dependencies
+          - Coupling concerns found
+          - Recommendations for improvement
+        </approach>
+      </step>
+    </workflow>
+
+    <completion>
+      A detailed dependency analysis with visual representation of module relationships
+      and specific recommendations for addressing coupling issues.
+    </completion>
+  </example>
+
+  <example name="tech_stack_investigation">
+    <scenario>Identify and document the technology stack</scenario>
+
+    <user_request>
+      What technologies and frameworks are used in this project?
+    </user_request>
+
+    <workflow>
+      <step number="1">
+        <description>Identify programming languages</description>
+        <approach>
+          Check file extensions, examine source directories.
+          Look for language-specific configuration files.
+        </approach>
+      </step>
+
+      <step number="2">
+        <description>Document frameworks and libraries</description>
+        <approach>
+          Review dependency files for framework and library usage.
+          Examine import statements for key dependencies.
+        </approach>
+      </step>
+
+      <step number="3">
+        <description>Identify tools and utilities</description>
+        <approach>
+          Look at build tools, testing frameworks, linting tools.
+          Examine devDependencies or development dependencies.
+        </approach>
+      </step>
+
+      <step number="4">
+        <description>Compile technology report</description>
+        <approach>
+          Present findings organized by:
+          - Languages used
+          - Frameworks and libraries
+          - Development tools
+          - Key versions
+        </approach>
+      </step>
+    </workflow>
+
+    <completion>
+      A clear summary of all technologies used in the project with version information
+      and categorization by purpose.
+    </completion>
+  </example>
+
+  <key_takeaways>
+    <takeaway>Always verify findings with actual code examination</takeaway>
+    <takeaway>Use confidence levels to distinguish facts from inferences</takeaway>
+    <takeaway>Organize reports with clear structure for easy navigation</takeaway>
+    <takeaway>Include specific file references to support findings</takeaway>
+  </key_takeaways>
+</research_examples>

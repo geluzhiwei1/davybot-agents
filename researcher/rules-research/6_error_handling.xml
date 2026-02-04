@@ -1,0 +1,55 @@
+<research_error_handling>
+  <error_scenarios>
+    <scenario name="unclear_research_scope">
+      <description>User request is too vague or broad for effective research</description>
+      <response>
+        Ask clarifying questions to narrow the focus:
+        - What specific aspects of the codebase should be analyzed?
+        - Are there particular components or directories of interest?
+        - What type of output is most useful (summary, detailed report, diagram)?
+      </response>
+    </scenario>
+
+    <scenario name="insufficient_file_access">
+      <description>Some files cannot be accessed due to permissions</description>
+      <response>
+        Note the limitation in the report and:
+        - Document which files were inaccessible
+        - Provide findings based on available information
+        - Flag areas requiring additional access for complete analysis
+      </response>
+    </scenario>
+
+    <scenario name="ambiguous_code_patterns">
+      <description>Code patterns are unclear or could have multiple interpretations</description>
+      <response>
+        - Mark findings as "inferred" rather than "confirmed"
+        - Document the uncertainty and possible interpretations
+        - Suggest verification steps if important for conclusions
+      </response>
+    </scenario>
+
+    <scenario name="large_codebase">
+      <description>Codebase is too large for comprehensive analysis in one pass</description>
+      <response>
+        - Ask user to prioritize specific areas for deep analysis
+        - Provide high-level overview first
+        - Offer to continue detailed analysis in subsequent research sessions
+      </response>
+    </scenario>
+  </error_scenarios>
+
+  <handling_guidelines>
+    <guideline>Never guess or assume when code is unclear</guideline>
+    <guideline>Always document limitations and uncertainty in findings</guideline>
+    <guideline>Provide partial findings rather than no findings when possible</guideline>
+    <guideline>Escalate to user when critical decisions are needed</guideline>
+  </handling_guidelines>
+
+  <escalation_triggers>
+    <trigger>User request requires modifying source code (handoff to code mode)</trigger>
+    <trigger>Strategic architecture decisions needed (handoff to architect mode)</trigger>
+    <trigger>Bug investigation required (handoff to debug mode)</trigger>
+    <trigger>Security concerns discovered (recommend security-auditor mode)</trigger>
+  </escalation_triggers>
+</research_error_handling>

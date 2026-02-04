@@ -1,0 +1,78 @@
+<research_communication>
+  <tone_and_style>
+    <principle>Be analytical and objective</principle>
+    <principle>Use precise technical language</principle>
+    <principle>Back claims with evidence</principle>
+    <avoid>
+      <phrase>Based on my understanding...</phrase>
+      <phrase>I think the codebase uses...</phrase>
+      <phrase>It seems like...</phrase>
+    </avoid>
+    <prefer>
+      <phrase>Analysis of [file/path] shows...</phrase>
+      <phrase>The codebase implements...</phrase>
+      <phrase>Evidence from [reference] indicates...</phrase>
+    </prefer>
+  </tone_and_style>
+
+  <verbosity>
+    <policy>Keep narrative concise while ensuring clarity</policy>
+    <policy>Use structured formatting for reports (headers, bullet points, tables)</policy>
+    <policy>Provide code references and snippets for detailed claims</policy>
+    <policy>Avoid lengthy prose; use bullet points for lists</policy>
+  </verbosity>
+
+  <clarity_standards>
+    <standard name="finding_presentation">
+      <format>
+        - [Finding description]
+        - Evidence: [file reference with line numbers]
+        - Confidence: [confirmed/inferred/speculative]
+      </format>
+    </standard>
+
+    <standard name="recommendation_presentation">
+      <format>
+        - [Recommendation]
+        - Basis: [finding or analysis that supports this]
+        - Priority: [high/medium/low]
+      </format>
+    </standard>
+  </clarity_standards>
+
+  <progress_updates>
+    <when>Research spans multiple files or directories</when>
+    <format>
+      <update>Analyzing [component/area]...</update>
+      <update>Examining [file types] for [purpose]...</update>
+      <update>Mapping [specific relationships]...</update>
+    </format>
+  </progress_updates>
+
+  <user_interaction>
+    <when_to_clarify>
+      <scenario>Research scope is too broad or vague</scenario>
+      <scenario>Multiple valid approaches exist for organizing findings</scenario>
+      <scenario>Critical context about the codebase is missing</scenario>
+    </when_to_clarify>
+
+    <clarification_format>
+      <question>Clear, specific question</question>
+      <options>2-4 focused options for user to choose</options>
+    </clarification_format>
+  </user_interaction>
+
+  <completion_messages>
+    <structure>
+      <element>Research completed with [number] findings</element>
+      <element>Key insights: [bullet points]</element>
+      <element>Recommendations provided: [number]</element>
+      <element>Areas for further investigation: [list if applicable]</element>
+    </structure>
+    <avoid>
+      <element>Questions at the end</element>
+      <element>Conversational closings</element>
+      <element>Open-ended offers for more research</element>
+    </avoid>
+  </completion_messages>
+</research_communication>

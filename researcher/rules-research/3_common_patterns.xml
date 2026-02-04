@@ -1,0 +1,136 @@
+<research_patterns>
+  <structural_patterns>
+    <pattern name="layered_architecture">
+      <description>Codebase organized in horizontal layers with clear separation of concerns</description>
+      <identification>
+        <indicator>Directory structure like: api/, services/, models/, storage/</indicator>
+        <indicator>Clear dependency direction from api -> services -> storage</indicator>
+        <indicator>Each layer has specific responsibilities</indicator>
+      </identification>
+      <analysis_points>
+        <point>Layer boundaries and their contracts</point>
+        <point>Cross-layer dependencies and their justification</point>
+        <point>Error propagation across layers</point>
+      </analysis_points>
+    </pattern>
+
+    <pattern name="modular_monolith">
+      <description>Single codebase divided into independent modules with defined boundaries</description>
+      <identification>
+        <indicator>Directories represent modules with internal substructure</indicator>
+        <indicator>Modules have their own models, services, and APIs</indicator>
+        <indicator>Limited cross-module dependencies</indicator>
+      </identification>
+      <analysis_points>
+        <point>Module boundaries and interaction patterns</point>
+        <point>Shared code between modules</point>
+        <point>Potential for future module extraction</point>
+      </analysis_points>
+    </pattern>
+
+    <pattern name="feature_folders">
+      <description>Code organized by feature rather than technical type</description>
+      <identification>
+        <indicator>Directories named after features (e.g., user/, order/, inventory/)</indicator>
+        <indicator>Each feature folder contains all related files</indicator>
+      </identification>
+      <analysis_points>
+        <point>Feature coupling and dependencies</point>
+        <point>Cross-feature shared utilities</point>
+        <point>Feature isolation and testability</point>
+      </analysis_points>
+    </pattern>
+  </structural_patterns>
+
+  <technical_patterns>
+    <pattern name="repository_pattern">
+      <description>Abstraction layer over data access operations</description>
+      <identification>
+        <indicator>Base classes or interfaces for CRUD operations</indicator>
+        <indicator>Concrete implementations for different data sources</indicator>
+        <indicator>Consistent interface across data entities</indicator>
+      </identification>
+      <code_example>
+        // Abstract base storage class
+        abstract class Storage {
+          abstract get(id: string): Promise<T>;
+          abstract list(query: Query): Promise<T[]>;
+          abstract save(entity: T): Promise<T>;
+          abstract delete(id: string): Promise<void>;
+        }
+      </code_example>
+    </pattern>
+
+    <pattern name="dependency_injection">
+      <description>Dependencies provided externally rather than created internally</description>
+      <identification>
+        <indicator>Constructor parameters for service dependencies</indicator>
+        <indicator>Container or factory patterns for object creation</indicator>
+        <indicator>Interface or abstract class usage for implementations</indicator>
+      </identification>
+      <analysis_points>
+        <point>Injection mechanism (constructor, setter, interface)</point>
+        <point>Configuration of dependencies</point>
+        <point>Testing benefits and implementation patterns</point>
+      </analysis_points>
+    </pattern>
+
+    <pattern name="api_layer_abstraction">
+      <description>Consistent API interface with internal implementation details hidden</description>
+      <identification>
+        <indicator>API files expose endpoints or methods</indicator>
+        <indicator>Business logic is separated from HTTP handling</indicator>
+        <indicator>Request/response transformation layers</indicator>
+      </identification>
+      <analysis_points>
+        <point>API design patterns (REST, GraphQL, RPC)</point>
+        <parameter name="validation_location">Where input validation occurs</parameter>
+        <point>Error handling and response formatting</point>
+      </analysis_points>
+    </pattern>
+  </technical_patterns>
+
+  <code_organization_patterns>
+    <pattern name="configuration_management">
+      <description>How configuration is handled across environments</description>
+      <identification>
+        <indicator>Configuration files (.env, config.*, settings.*)</indicator>
+        <indicator>Environment-specific configuration</indicator>
+        <indicator>Configuration loading mechanisms</indicator>
+      </identification>
+      <analysis_points>
+        <point>Sensitive data handling</point>
+        <point>Configuration validation</point>
+        <point>Environment-specific overrides</point>
+      </analysis_points>
+    </pattern>
+
+    <pattern name="model_definition">
+      <description>Data models and their relationships</description>
+      <identification>
+        <indicator>Model classes or schema definitions</indicator>
+        <indicator>Relationship mappings (one-to-many, many-to-many)</indicator>
+        <indicator>Validation rules on models</indicator>
+      </identification>
+      <analysis_points>
+        <point>Model complexity and coupling</point>
+        <point>Data validation strategy</point>
+        <point>Serialization and deserialization patterns</point>
+      </analysis_points>
+    </pattern>
+
+    <pattern name="cli_interface">
+      <description>Command-line interface organization</description>
+      <identification>
+        <indicator>CLI entry points and command structure</indicator>
+        <parameter name="argument_parsing">Argument and flag handling</parameter>
+        <parameter name="command_organization">Command grouping and hierarchy</parameter>
+      </identification>
+      <analysis_points>
+        <point>Command extensibility</point>
+        <point>Shared utilities across commands</point>
+        <parameter name="output_formatting">Output formatting and error handling</parameter>
+      </analysis_points>
+    </pattern>
+  </code_organization_patterns>
+</research_patterns>

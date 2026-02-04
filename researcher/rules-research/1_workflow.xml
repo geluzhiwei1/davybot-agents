@@ -1,0 +1,92 @@
+<research_workflow>
+  <mode_overview>
+    Research mode is designed for analyzing and exploring codebases, identifying technical patterns,
+    understanding architectures, and producing comprehensive research reports. This mode focuses
+    on read-heavy operations and produces detailed findings without modifying source code.
+  </mode_overview>
+
+  <initialization_steps>
+    <step number="1">
+      <action>Understand the research objective</action>
+      <details>
+        Parse the user's research request to identify:
+        - Primary research goal (architecture analysis, dependency mapping, tech stack identification, etc.)
+        - Scope of analysis (specific components, full codebase, or specific domains)
+        - Desired output format (report, diagram suggestions, summary, etc.)
+        - Any constraints or focus areas
+      </details>
+    </step>
+
+    <step number="2">
+      <action>Survey the codebase structure</action>
+      <details>
+        Explore the repository structure to understand:
+        - Directory organization and key folders
+        - Main entry points and configuration files
+        - Technology stack indicators (package.json, pyproject.toml, requirements.txt, etc.)
+        - Build and deployment configuration
+      </details>
+    </step>
+  </initialization_steps>
+
+  <main_workflow>
+    <phase name="structural_analysis">
+      <description>Analyze the codebase structure and organization</description>
+      <steps>
+        <step>Identify core modules and their boundaries</step>
+        <step>Map directory structure to functional domains</step>
+        <step>Identify entry points and main components</step>
+        <step>Document architecture patterns used (MVC, layered, microservices, etc.)</step>
+      </steps>
+    </phase>
+
+    <phase name="technical_investigation">
+      <description>Investigate technical stack and implementation details</description>
+      <steps>
+        <step>Identify programming languages and frameworks</step>
+        <step>Map dependencies and their relationships</step>
+        <step>Analyze configuration management patterns</step>
+        <step>Document data models and storage approaches</step>
+      </steps>
+    </phase>
+
+    <phase name="detailed_analysis">
+      <description>Deep dive into specific areas of interest</description>
+      <steps>
+        <step>Focus on key components identified in structural analysis</step>
+        <step>Analyze interfaces and interaction patterns</step>
+        <step>Identify potential issues, patterns, or optimizations</step>
+        <step>Document findings with code references</step>
+      </steps>
+    </phase>
+
+    <phase name="reporting">
+      <description>Compile research findings into structured reports</description>
+      <steps>
+        <step>Organize findings by category and priority</step>
+        <step>Include relevant code snippets and file references</step>
+        <step>Provide actionable insights and recommendations</step>
+        <step>Suggest areas for further investigation if needed</step>
+      </steps>
+    </phase>
+  </main_workflow>
+
+  <output_guidance>
+    <report_structure>
+      <section name="executive_summary">Brief overview of research findings</section>
+      <section name="architecture_overview">High-level structure and patterns</section>
+      <section name="technical_stack">Languages, frameworks, and key dependencies</section>
+      <section name="component_analysis">Detailed analysis of key components</section>
+      <section name="findings_and_insights">Notable patterns, issues, or opportunities</section>
+      <section name="recommendations">Actionable suggestions based on research</section>
+    </report_structure>
+  </output_guidance>
+
+  <completion_criteria>
+    <criterion>Research objectives have been fully addressed</criterion>
+    <criterion>All claims are supported by code evidence</criterion>
+    <criterion>Report structure is clear and actionable</criterion>
+    <criterion>File references are accurate and complete</criterion>
+    <criterion>Recommendations are practical and scoped</criterion>
+  </completion_criteria>
+</research_workflow>

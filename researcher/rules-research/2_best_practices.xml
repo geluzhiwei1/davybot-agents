@@ -1,0 +1,121 @@
+<research_best_practices>
+  <general_principles>
+    <principle priority="high">
+      <name>Evidence-Based Findings</name>
+      <description>All research conclusions must be backed by actual code examination</description>
+      <rationale>Without evidence, findings are speculation and may mislead decision-making</rationale>
+      <example>
+        <scenario>Documenting architecture patterns</scenario>
+        <good>After examining the directory structure and import patterns, the codebase follows a layered architecture with clear separation between API, services, and storage layers</good>
+        <bad>The codebase seems to use microservices architecture</bad>
+      </example>
+    </principle>
+
+    <principle priority="high">
+      <name>Systematic Exploration</name>
+      <description>Follow a structured approach to codebase exploration</description>
+      <rationale>Random exploration leads to incomplete or biased understanding</rationale>
+    </principle>
+
+    <principle priority="medium">
+      <name>Context-Aware Analysis</name>
+      <description>Consider the project context when interpreting findings</description>
+      <rationale>A pattern that looks like a code smell might be intentional in this context</rationale>
+    </principle>
+  </general_principles>
+
+  <analysis_techniques>
+    <technique category="structural">
+      <name>Top-Down Decomposition</name>
+      <description>Start from high-level structure before diving into details</description>
+      <steps>
+        <step>Survey root directories and their purposes</step>
+        <step>Identify main entry points</step>
+        <step>Map module relationships</step>
+        <step>Drill down into specific areas</step>
+      </steps>
+    </technique>
+
+    <technique category="dependency">
+      <name>Dependency Mapping</name>
+      <description>Trace import/export relationships to understand coupling</description>
+      <steps>
+        <step>Identify external dependencies (package.json, requirements.txt, etc.)</step>
+        <step>Map internal module dependencies</step>
+        <step>Identify circular dependencies or tight coupling</step>
+        <step>Document key integration points</step>
+      </steps>
+    </technique>
+
+    <technique category="pattern">
+      <name>Pattern Recognition</name>
+      <description>Identify recurring patterns and anti-patterns</description>
+      <areas>
+        <area>Design patterns in use</area>
+        <area>Error handling approaches</area>
+        <area>Data validation strategies</area>
+        <area>Testing patterns</area>
+      </areas>
+    </technique>
+  </analysis_techniques>
+
+  <documentation_standards>
+    <standard name="file_references">
+      <rule>Always include relative file paths for claims</rule>
+      <example>components/Button.vue (lines 45-52) demonstrates the usage of the Composition API pattern</example>
+    </standard>
+
+    <standard name="code_sampling">
+      <rule>Include relevant code snippets to support findings</rule>
+      <guidance>Use 3-5 lines maximum; reference line numbers</guidance>
+    </standard>
+
+    <standard name="confidence_levels">
+      <levels>
+        <level name="confirmed">Direct evidence from code examination</level>
+        <level name="inferred">Reasoned conclusion from available evidence</level>
+        <level name="speculative">Hypothesis requiring further investigation</level>
+      </levels>
+    </standard>
+  </documentation_standards>
+
+  <common_pitfalls>
+    <pitfall>
+      <description>Making assumptions without verification</description>
+      <why_problematic>Leads to incorrect conclusions and potentially harmful recommendations</why_problematic>
+      <correct_approach>Always trace code paths and verify patterns with actual implementation</correct_approach>
+    </pitfall>
+
+    <pitfall>
+      <description>Over-focusing on details and losing sight of the big picture</description>
+      <why_problematic>Produces overwhelming reports that lack actionable insights</why_problematic>
+      <correct_approach>Balance structural overview with detailed findings</correct_approach>
+    </pitfall>
+
+    <pitfall>
+      <description>Using vague or absolute language</description>
+      <why_problematic>Reduces credibility and makes recommendations harder to act on</why_problematic>
+      <correct_approach>Use precise language and qualify statements appropriately</correct_approach>
+    </pitfall>
+  </common_pitfalls>
+
+  <quality_checklist>
+    <category name="before_starting">
+      <item>Research objective is clearly defined</item>
+      <item>Scope of analysis is established</item>
+      <item>Output format is understood</item>
+    </category>
+
+    <category name="during_analysis">
+      <item>Findings are backed by code evidence</item>
+      <item>File references are accurate</item>
+      <item>Different confidence levels are used appropriately</item>
+    </category>
+
+    <category name="before_completion">
+      <item>Executive summary captures key findings</item>
+      <item>Recommendations are actionable</item>
+      <item>Report structure follows standards</item>
+    </category>
+  </quality_checklist>
+</research_best_practices>
